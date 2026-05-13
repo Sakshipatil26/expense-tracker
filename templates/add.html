@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="center">
+
+<div class="form-card">
+    <h2>Add Expense</h2>
+
+    <form method="POST">
+        <input type="text" name="title" required>
+        <input type="number" name="amount" required>
+
+        <select name="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+        </select>
+
+        <button class="btn">Add</button>
+    </form>
+</div>
+
+</body>
+</html>

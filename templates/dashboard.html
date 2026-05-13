@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Expense Tracker</h2>
+    <a href="/">Dashboard</a>
+    <a href="/add">Add Expense</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+<div class="header">
+    <h1>Dashboard</h1>
+    <a href="/add" class="btn">+ Add</a>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total</h3>
+        <h2>₹{{ total }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Categories</h3>
+        <h2>{{ summary|length }}</h2>
+    </div>
+</div>
+
+<table>
+<tr>
+    <th>Title</th>
+    <th>Amount</th>
+    <th>Category</th>
+    <th>Action</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[1] }}</td>
+    <td>₹{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td><a href="/delete/{{ row[0] }}" class="delete">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>
